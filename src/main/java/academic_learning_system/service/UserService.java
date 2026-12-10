@@ -4,8 +4,10 @@ package academic_learning_system.service;
 import academic_learning_system.entity.User;
 import academic_learning_system.repository.UserRepository;
 
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -19,22 +21,41 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    
+    // Student Registration
     public User registerUser(User user) {
 
-        // Check whether the email is already registered
         if (userRepository.findByEmail(user.getEmail()).isPresent()) {
-            throw new IllegalArgumentException("Email is already registered.");
+            throw new IllegalArgumentException(
+                    "Email is already registered."
+            );
         }
 
-        // Hash the password
         String hashedPassword =
-            passwordEncoder.encode(user.getPassword());
+                passwordEncoder.encode(user.getPassword());
 
         user.setPassword(hashedPassword);
 
-        // Save the user
         return userRepository.save(user);
     }
 
+    // Student Login Authentication
+    public Optional<User> authenticateUser(
+            String email, String password) {
+
+        Optional<User> userOptional =
+                userRepository.findByEmail(email);
+
+        if (userOptional.isPresent()) {
+
+            User user = userOptional.get();
+
+            if (passwordEncoder.matches(
+                    password, user.getPassword())) {
+
+                return Optional.of(user);
+            }
+        }
+
+        return Optional.empty();
+    }
 }
