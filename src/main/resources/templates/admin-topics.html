@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Java Topics | Academic Learn</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f5f9;
+            color: #24364b;
+        }
+
+        header {
+            background: #172f50;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            color: #e4c681;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .header-link {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            border: 1px solid #d5b76e;
+            padding: 9px 16px;
+            border-radius: 7px;
+        }
+
+        .header-link:hover {
+            background: #d5b76e;
+            color: #172f50;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            color: #172f50;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: #7b8492;
+            font-size: 14px;
+        }
+
+        .add-button {
+            background: #193b65;
+            color: white;
+            text-decoration: none;
+            padding: 12px 19px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .add-button:hover {
+            background: #315d8c;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            overflow-x: auto;
+            border: 1px solid #e5eaf0;
+            box-shadow: 0 5px 18px rgba(20, 43, 73, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            background: #edf2f8;
+            color: #344b67;
+            text-align: left;
+            padding: 16px;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 16px;
+            border-top: 1px solid #edf0f4;
+            font-size: 13px;
+            color: #526174;
+        }
+
+        .topic-title {
+            color: #193b65;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+        }
+
+        .edit-button {
+            background: #edf3fa;
+            color: #244d78;
+            border: none;
+            padding: 8px 13px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .delete-button {
+            background: #fff0f0;
+            color: #c0392b;
+            border: none;
+            padding: 8px 13px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 45px 20px;
+            color: #8490a0;
+        }
+
+        footer {
+            text-align: center;
+            color: #98a2b3;
+            font-size: 12px;
+            padding: 30px;
+        }
+
+        @media (max-width: 650px) {
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            main {
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">ACADEMIC LEARN</div>
+
+    <a th:href="@{/logout}" class="header-link">Logout</a>
+</header>
+
+<main>
+
+    <section class="page-heading">
+
+        <div>
+            <h1>Java Topics Management</h1>
+            <p>Manage the Java programming topics available to students.</p>
+        </div>
+
+        <a th:href="@{/admin/topics/new}" class="add-button">
+            + Add New Topic
+        </a>
+
+    </section>
+
+    <section class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Topic Title</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="topic : ${topics}">
+
+                    <td th:text="${topic.id}"></td>
+
+                    <td class="topic-title"
+                        th:text="${topic.title}"></td>
+
+                    <td th:text="${topic.description}"></td>
+
+                    <td>
+                        <div class="actions">
+
+                            <a th:href="@{/admin/topics/edit/{id}(id=${topic.id})}"
+                               class="edit-button">
+                                Edit
+                            </a>
+
+                            <form th:action="@{/admin/topics/delete/{id}(id=${topic.id})}"
+                                  method="post"
+                                  onsubmit="return confirm('Are you sure you want to delete this topic?');">
+
+                                <button type="submit" class="delete-button">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(topics)}">
+                    <td colspan="4" class="empty-message">
+                        No Java topics have been added yet.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Academic Learning System
+</footer>
+
+</body>
+</html>

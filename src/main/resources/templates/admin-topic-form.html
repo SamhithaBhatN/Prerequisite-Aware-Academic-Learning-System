@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Topic Form | Academic Learn</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f3f5f9;
+            color: #24364b;
+        }
+
+        header {
+            background: #172f50;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            color: #e4c681;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .header-link {
+            color: white;
+            text-decoration: none;
+            border: 1px solid #d5b76e;
+            padding: 9px 16px;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        main {
+            max-width: 700px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 38px;
+            border-radius: 14px;
+            border: 1px solid #e5eaf0;
+            box-shadow: 0 10px 30px rgba(20, 43, 73, 0.07);
+        }
+
+        h1 {
+            color: #172f50;
+            font-size: 26px;
+            margin-bottom: 9px;
+        }
+
+        .subtitle {
+            color: #7b8492;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #344054;
+            margin-bottom: 9px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d8dee8;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            color: #344054;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #315d8c;
+            box-shadow: 0 0 0 3px rgba(49, 93, 140, 0.12);
+        }
+
+        .error {
+            background: #fff0f0;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        button {
+            background: #193b65;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #315d8c;
+        }
+
+        .cancel {
+            background: #edf1f6;
+            color: #344b67;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            color: #98a2b3;
+            font-size: 12px;
+            padding: 30px;
+        }
+
+        @media (max-width: 500px) {
+            .form-card {
+                padding: 25px 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            button, .cancel {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">ACADEMIC LEARN</div>
+
+    <a th:href="@{/logout}" class="header-link">Logout</a>
+</header>
+
+<main>
+
+    <section class="form-card">
+
+        <h1 th:text="${topic.id == null ? 'Add New Topic' : 'Edit Topic'}">
+            Add New Topic
+        </h1>
+
+        <p class="subtitle">
+            Enter the Java programming topic details below.
+        </p>
+
+        <p th:if="${error}"
+           th:text="${error}"
+           class="error"></p>
+
+        <form th:object="${topic}"
+              th:action="${topic.id == null}
+                  ? @{/admin/topics/save}
+                  : @{/admin/topics/update/{id}(id=${topic.id})}"
+              method="post">
+
+            <div class="form-group">
+
+                <label for="title">Topic Title</label>
+
+                <input type="text"
+                       id="title"
+                       th:field="*{title}"
+                       placeholder="Example: Java Fundamentals"
+                       maxlength="255"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="description">Topic Description</label>
+
+                <textarea id="description"
+                          th:field="*{description}"
+                          placeholder="Enter a short description of this Java topic..."
+                          maxlength="1000"></textarea>
+
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit"
+                        th:text="${topic.id == null ? 'Save Topic' : 'Update Topic'}">
+                    Save Topic
+                </button>
+
+                <a th:href="@{/admin/topics}" class="cancel">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Academic Learning System
+</footer>
+
+</body>
+</html>

@@ -48,7 +48,23 @@ public class LoginController {
             session.setAttribute("userName", user.getName());
             session.setAttribute("userRole", user.getRole());
 
-            return "redirect:/student/dashboard";
+            // Redirect according to user role
+            if ("ADMIN".equals(user.getRole())) {
+                return "redirect:/admin/topics";
+            }
+
+            if ("STUDENT".equals(user.getRole())) {
+                return "redirect:/student/dashboard";
+            }
+
+            session.invalidate();
+
+            model.addAttribute(
+                    "error",
+                    "Your account does not have a valid role."
+            );
+
+            return "login";
         }
 
         model.addAttribute(
