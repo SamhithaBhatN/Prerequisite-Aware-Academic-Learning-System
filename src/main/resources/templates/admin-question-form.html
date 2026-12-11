@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Question Form | Academic Learn</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+            color: #263445;
+        }
+
+        .navbar {
+            background: #183653;
+            color: white;
+            padding: 19px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            color: #f3d58a;
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #f3d58a;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            color: #183653;
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 32px;
+            border-radius: 10px;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, 0.06);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            color: #183653;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #d6dee8;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            color: #263445;
+            background: white;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #183f60;
+            box-shadow: 0 0 0 2px rgba(24, 63, 96, 0.08);
+        }
+
+        textarea {
+            min-height: 95px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .section-heading {
+            color: #183653;
+            font-size: 17px;
+            margin: 27px 0 17px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9edf2;
+        }
+
+        .option-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .option-number {
+            min-width: 32px;
+            height: 32px;
+            background: #edf2f7;
+            color: #183653;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .option-group input[type="text"] {
+            flex: 1;
+        }
+
+        .correct-selection {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+            padding: 13px;
+            background: #f4f7fa;
+            border-radius: 6px;
+        }
+
+        .correct-selection label {
+            margin: 0;
+            font-weight: normal;
+            color: #40566c;
+        }
+
+        .correct-selection input {
+            width: auto;
+            accent-color: #183f60;
+        }
+
+        .help-text {
+            color: #718096;
+            font-size: 12px;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        .error-message {
+            background: #fdecec;
+            color: #b83232;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .submit-btn {
+            background: #183f60;
+            color: white;
+            border: none;
+            padding: 12px 23px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #102d47;
+        }
+
+        .cancel-btn {
+            background: #edf1f5;
+            color: #40566c;
+            padding: 12px 23px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 17px 5%;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .nav-links a {
+                margin-left: 0;
+                margin-right: 15px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 25px auto;
+            }
+
+            .form-card {
+                padding: 21px;
+            }
+
+            .option-group {
+                gap: 8px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .submit-btn, .cancel-btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">ACADEMIC LEARN</div>
+
+    <div class="nav-links">
+        <a th:href="@{/admin/topics}">Topics</a>
+        <a th:href="@{/admin/prerequisites}">Prerequisites</a>
+        <a th:href="@{/admin/questions}">Questions</a>
+        <a th:href="@{/logout}">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1 th:text="${question != null ? 'Edit Question' : 'Add New Question'}">
+            Add New Question
+        </h1>
+
+        <p class="subtitle">
+            Create a Java multiple-choice question with four answer options.
+        </p>
+    </div>
+
+    <section class="form-card">
+
+        <div class="error-message"
+             th:if="${error}"
+             th:text="${error}">
+        </div>
+
+        <form th:action="${question != null
+                ? '/admin/questions/update/' + question.id
+                : '/admin/questions/save'}"
+              method="post">
+
+            <div class="form-group">
+
+                <label for="topicId">Select Java Topic</label>
+
+                <select id="topicId" name="topicId" required>
+
+                    <option value="">-- Select a Topic --</option>
+
+                    <option th:each="topic : ${topics}"
+                            th:value="${topic.id}"
+                            th:text="${topic.title}"
+                            th:selected="${question != null
+                                and question.topic.id == topic.id}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="questionText">Question</label>
+
+                <textarea id="questionText"
+                          name="questionText"
+                          placeholder="Enter your question here..."
+                          maxlength="1000"
+                          required
+                          th:text="${question != null
+                              ? question.questionText : ''}">
+                </textarea>
+
+            </div>
+
+            <h2 class="section-heading">Answer Options</h2>
+
+            <div class="form-group">
+
+                <label>Enter Four Different Options</label>
+
+                <div class="option-group">
+                    <span class="option-number">A</span>
+
+                    <input type="text"
+                           name="option1"
+                           maxlength="500"
+                           placeholder="Enter option A"
+                           required
+                           th:value="${options != null and options.size() > 0
+                               ? options[0].optionText : ''}">
+                </div>
+
+                <div class="option-group">
+                    <span class="option-number">B</span>
+
+                    <input type="text"
+                           name="option2"
+                           maxlength="500"
+                           placeholder="Enter option B"
+                           required
+                           th:value="${options != null and options.size() > 1
+                               ? options[1].optionText : ''}">
+                </div>
+
+                <div class="option-group">
+                    <span class="option-number">C</span>
+
+                    <input type="text"
+                           name="option3"
+                           maxlength="500"
+                           placeholder="Enter option C"
+                           required
+                           th:value="${options != null and options.size() > 2
+                               ? options[2].optionText : ''}">
+                </div>
+
+                <div class="option-group">
+                    <span class="option-number">D</span>
+
+                    <input type="text"
+                           name="option4"
+                           maxlength="500"
+                           placeholder="Enter option D"
+                           required
+                           th:value="${options != null and options.size() > 3
+                               ? options[3].optionText : ''}">
+                </div>
+
+            </div>
+
+            <h2 class="section-heading">Correct Answer</h2>
+
+            <div class="form-group">
+
+                <label>Select exactly one correct option</label>
+
+                <div class="correct-selection">
+                    <input type="radio"
+                           id="correctA"
+                           name="correctOptionIndex"
+                           value="0"
+                           required
+                           th:checked="${options != null and options.size() > 0
+                               and options[0].correct}">
+
+                    <label for="correctA">Option A</label>
+                </div>
+
+                <div class="correct-selection">
+                    <input type="radio"
+                           id="correctB"
+                           name="correctOptionIndex"
+                           value="1"
+                           required
+                           th:checked="${options != null and options.size() > 1
+                               and options[1].correct}">
+
+                    <label for="correctB">Option B</label>
+                </div>
+
+                <div class="correct-selection">
+                    <input type="radio"
+                           id="correctC"
+                           name="correctOptionIndex"
+                           value="2"
+                           required
+                           th:checked="${options != null and options.size() > 2
+                               and options[2].correct}">
+
+                    <label for="correctC">Option C</label>
+                </div>
+
+                <div class="correct-selection">
+                    <input type="radio"
+                           id="correctD"
+                           name="correctOptionIndex"
+                           value="3"
+                           required
+                           th:checked="${options != null and options.size() > 3
+                               and options[3].correct}">
+
+                    <label for="correctD">Option D</label>
+                </div>
+
+                <p class="help-text">
+                    Only one answer can be selected as correct.
+                </p>
+
+            </div>
+
+            <h2 class="section-heading">Answer Explanation</h2>
+
+            <div class="form-group">
+
+                <label for="explanation">Explanation</label>
+
+                <textarea id="explanation"
+                          name="explanation"
+                          placeholder="Explain why the selected answer is correct..."
+                          maxlength="1000"
+                          required
+                          th:text="${question != null
+                              ? question.explanation : ''}">
+                </textarea>
+
+            </div>
+
+            <div class="button-group">
+
+                <button type="submit"
+                        class="submit-btn"
+                        th:text="${question != null
+                            ? 'Update Question' : 'Save Question'}">
+                    Save Question
+                </button>
+
+                <a th:href="@{/admin/questions}" class="cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>
